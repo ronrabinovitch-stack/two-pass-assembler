@@ -270,7 +270,7 @@ int encode_two_ops(char line_temp[],int *IC,word code_image[],int command_num,in
  */
 int encode_addressing_types(int address_type,word *code_image,char *op, int *IC,second_pass_tablet *missing_labels,int current_line_number) {
     int num, memory_flag_error =0;
-    word curr_word;
+    word curr_word ={0};
 
     /* immediate addressing, encodes the numerical value directly */
     if (address_type == 0) {
