@@ -234,7 +234,7 @@ void encode_zero_op(int *IC,word code_image[],int command_num) {
 int encode_one_op(char line_temp[],int *IC,word code_image[],int command_num,int current_line_number,second_pass_tablet *missing_labels) {
     char *op1;
     int dst_type, memory_error_flag1 =0;
-    word curr_word;
+    word curr_word = {0};
     op1 = strtok(line_temp," \t,\n");
     dst_type = addressing_type(op1,current_line_number);
     curr_word.val.code = (arr[command_num].opcode << 8) | (arr[command_num].funct << 4) | (0 << 2) | (dst_type);
@@ -249,7 +249,7 @@ int encode_one_op(char line_temp[],int *IC,word code_image[],int command_num,int
 int encode_two_ops(char line_temp[],int *IC,word code_image[],int command_num,int current_line_number,second_pass_tablet *missing_labels) {
     char *op1, *op2;
     int src_type,dst_type, memory_error_flag1 =0, memory_error_flag2 =0;
-    word curr_word;
+    word curr_word = {0};
     op1 = strtok(line_temp," \t,\n");
     op2 = strtok(NULL," \t,\n");
     src_type = addressing_type(op1,current_line_number);
